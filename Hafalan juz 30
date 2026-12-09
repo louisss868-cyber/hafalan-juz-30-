@@ -1,0 +1,983 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#082e26">
+<title>Juz Amma Quest | Islamic Quiz</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+ --bg:#071f1b;
+ --panel:#10372e;
+ --panel2:#164539;
+ --green:#17a77b;
+ --gold:#e6bc68;
+ --white:#f5f6ed;
+ --muted:#a9c1b6;
+ --red:#f07878;
+}
+
+* {box-sizing:border-box;margin:0;padding:0}
+
+body {
+ font-family:Inter,sans-serif;
+ background:var(--bg);
+ color:var(--white);
+ min-height:100vh;
+ background-image:
+ radial-gradient(circle at 80% 10%,#17534255,transparent 35%),
+ radial-gradient(circle at 10% 80%,#b28a3215,transparent 35%);
+}
+
+button {font:inherit;cursor:pointer}
+
+button:disabled {cursor:default}
+
+.app {
+ max-width:1100px;
+ margin:auto;
+ padding:22px;
+}
+
+/* HEADER */
+
+header {
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ padding:15px 0 24px;
+ border-bottom:1px solid #ffffff18;
+}
+
+.logo {
+ display:flex;
+ align-items:center;
+ gap:12px;
+}
+
+.logo-icon {
+ width:45px;
+ height:45px;
+ border:1px solid var(--gold);
+ border-radius:14px;
+ display:grid;
+ place-items:center;
+ color:var(--gold);
+ font-size:25px;
+}
+
+.logo h2 {font-size:17px;letter-spacing:1px}
+.logo small {color:var(--gold);font-size:10px;letter-spacing:2px}
+
+.header-right {
+ color:var(--gold);
+ font-size:13px;
+}
+
+/* HERO */
+
+.hero {
+ text-align:center;
+ padding:42px 10px 30px;
+}
+
+.hero .moon {font-size:35px;color:var(--gold)}
+
+.hero h1 {
+ font-size:clamp(28px,5vw,43px);
+ margin:12px 0;
+ letter-spacing:1px;
+}
+
+.hero h1 span {color:var(--gold)}
+
+.hero p {
+ max-width:540px;
+ margin:auto;
+ color:var(--muted);
+ line-height:1.8;
+ font-size:13px;
+}
+
+.arabic-heading {
+ font-family:Amiri,serif;
+ color:var(--gold);
+ font-size:24px;
+ margin-top:14px;
+}
+
+/* STATS */
+
+.stats {
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:13px;
+ margin-bottom:20px;
+}
+
+.stat {
+ background:var(--panel);
+ border:1px solid #ffffff13;
+ border-radius:15px;
+ padding:17px;
+ text-align:center;
+}
+
+.stat small {
+ color:var(--muted);
+ font-size:10px;
+ letter-spacing:1px;
+}
+
+.stat strong {
+ display:block;
+ font-size:25px;
+ color:var(--gold);
+ margin-top:8px;
+}
+
+/* MAIN GAME */
+
+.game {
+ max-width:760px;
+ margin:auto;
+ background:linear-gradient(145deg,#123c31,#0c3028);
+ border:1px solid #d9b25d40;
+ border-radius:23px;
+ padding:25px;
+ box-shadow:0 20px 70px #0005;
+ position:relative;
+ overflow:hidden;
+}
+
+.game:before {
+ content:"۞";
+ position:absolute;
+ right:-20px;
+ top:-50px;
+ font-size:180px;
+ color:#ffffff07;
+ pointer-events:none;
+}
+
+.game-content {position:relative;z-index:1}
+
+.game-top {
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:10px;
+ flex-wrap:wrap;
+ margin-bottom:20px;
+}
+
+.level {
+ color:var(--gold);
+ font-size:11px;
+ font-weight:800;
+ letter-spacing:1px;
+}
+
+.question-count {
+ font-size:12px;
+ color:var(--muted);
+}
+
+.progress {
+ height:6px;
+ background:#ffffff18;
+ border-radius:20px;
+ overflow:hidden;
+ margin-bottom:25px;
+}
+
+.progress-fill {
+ height:100%;
+ width:0%;
+ background:linear-gradient(90deg,var(--green),var(--gold));
+ transition:.4s;
+}
+
+.question-label {
+ text-align:center;
+ font-size:11px;
+ letter-spacing:2px;
+ color:var(--gold);
+ font-weight:800;
+}
+
+.question {
+ font-size:20px;
+ font-weight:700;
+ text-align:center;
+ margin:13px 0 20px;
+}
+
+.verse {
+ font-family:Amiri,serif;
+ font-size:clamp(29px,5vw,40px);
+ line-height:2;
+ direction:rtl;
+ text-align:center;
+ color:#fff4d9;
+ padding:12px 4px;
+}
+
+.verse-info {
+ text-align:center;
+ color:var(--muted);
+ font-size:11px;
+ margin:8px 0 20px;
+}
+
+.audio-area {
+ display:flex;
+ justify-content:center;
+ margin:15px 0 25px;
+}
+
+.audio-button {
+ background:#e4b95f;
+ color:#173b2e;
+ border:0;
+ padding:13px 23px;
+ border-radius:12px;
+ font-size:12px;
+ font-weight:800;
+}
+
+.audio-button:hover {background:#f4d48b}
+
+.answers {
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:12px;
+}
+
+.answer {
+ min-height:58px;
+ background:#ffffff09;
+ color:var(--white);
+ border:1px solid #ffffff24;
+ border-radius:12px;
+ padding:13px;
+ font-weight:600;
+ font-size:13px;
+ transition:.2s;
+}
+
+.answer:hover:not(:disabled) {
+ border-color:var(--gold);
+ background:#e6bc6815;
+ transform:translateY(-2px);
+}
+
+.answer.correct {
+ background:#176b4d;
+ border-color:#54d49c;
+}
+
+.answer.wrong {
+ background:#773a39;
+ border-color:#ef8888;
+}
+
+.feedback {
+ text-align:center;
+ min-height:52px;
+ padding:18px 5px 0;
+ font-size:13px;
+ font-weight:700;
+}
+
+.feedback.good {color:#68dfa6}
+.feedback.bad {color:#ff9292}
+
+.next-area {
+ display:flex;
+ justify-content:center;
+ margin-top:12px;
+}
+
+.primary {
+ background:var(--gold);
+ color:#15372b;
+ border:0;
+ padding:14px 28px;
+ border-radius:12px;
+ font-weight:800;
+ font-size:12px;
+}
+
+.primary:hover {background:#f6d48b}
+
+.primary:disabled {opacity:.4}
+
+.hidden {display:none!important}
+
+/* MENU */
+
+.menu {
+ display:flex;
+ justify-content:center;
+ gap:10px;
+ flex-wrap:wrap;
+ margin:22px 0;
+}
+
+.menu button {
+ background:var(--panel);
+ border:1px solid #ffffff20;
+ color:var(--muted);
+ padding:11px 15px;
+ border-radius:10px;
+ font-size:11px;
+ font-weight:700;
+}
+
+.menu button.active {
+ background:#b48a3e;
+ color:#102c23;
+ border-color:var(--gold);
+}
+
+/* START SCREEN */
+
+.start-screen {
+ text-align:center;
+ padding:22px 5px;
+}
+
+.start-screen h2 {
+ font-size:24px;
+ margin:12px 0;
+}
+
+.start-screen p {
+ color:var(--muted);
+ font-size:13px;
+ line-height:1.8;
+ max-width:480px;
+ margin:0 auto 23px;
+}
+
+.start-icon {font-size:55px;color:var(--gold)}
+
+.difficulty {
+ display:flex;
+ justify-content:center;
+ flex-wrap:wrap;
+ gap:9px;
+ margin-bottom:22px;
+}
+
+.difficulty button {
+ border:1px solid #ffffff25;
+ color:var(--muted);
+ background:#ffffff08;
+ padding:11px 16px;
+ border-radius:10px;
+ font-size:12px;
+}
+
+.difficulty button.selected {
+ background:#d8ae5c;
+ color:#18382d;
+ border-color:var(--gold);
+ font-weight:800;
+}
+
+/* RESULT */
+
+.result-screen {text-align:center;padding:25px 5px}
+
+.result-screen h2 {
+ color:var(--gold);
+ font-size:27px;
+ margin:15px;
+}
+
+.result-score {
+ font-size:55px;
+ font-weight:800;
+ color:var(--gold);
+ margin:15px;
+}
+
+.result-screen p {
+ color:var(--muted);
+ line-height:1.8;
+ font-size:13px;
+ margin-bottom:20px;
+}
+
+/* FOOTER */
+
+footer {
+ text-align:center;
+ padding:35px 10px;
+ color:var(--muted);
+ font-size:11px;
+ line-height:2;
+}
+
+footer span {color:var(--gold)}
+
+.toast {
+ position:fixed;
+ bottom:22px;
+ left:50%;
+ transform:translateX(-50%);
+ background:#d9b25e;
+ color:#15372b;
+ padding:12px 18px;
+ border-radius:10px;
+ font-size:12px;
+ font-weight:700;
+ z-index:10;
+ box-shadow:0 5px 20px #0005;
+}
+
+@media(max-width:550px) {
+ .app {padding:14px}
+ .hero {padding:30px 5px 24px}
+ .game {padding:18px;border-radius:17px}
+ .stats {gap:8px}
+ .stat {padding:13px 5px}
+ .stat strong {font-size:21px}
+ .stat small {font-size:9px}
+ .answers {grid-template-columns:1fr}
+ .question {font-size:17px}
+ .logo h2 {font-size:14px}
+ .header-right {font-size:11px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<header>
+ <div class="logo">
+  <div class="logo-icon">۞</div>
+  <div>
+   <h2>JUZ AMMA QUEST</h2>
+   <small>ISLAMIC MEMORY GAME</small>
+  </div>
+ </div>
+ <div class="header-right">☾ بِسْمِ اللَّهِ</div>
+</header>
+
+<section class="hero">
+ <div class="moon">☾ ✦</div>
+ <h1>JUZ AMMA <span>QUEST</span></h1>
+ <p>
+  Asah hafalan Al-Qur'an dengan cara yang menyenangkan.
+  Dengarkan, kenali ayat, dan temukan surah yang tepat!
+ </p>
+ <div class="arabic-heading">رِحْلَةُ الْحِفْظِ</div>
+</section>
+
+<section class="stats">
+ <div class="stat">
+  <small>SKOR TERAKHIR</small>
+  <strong id="lastScore">0</strong>
+ </div>
+ <div class="stat">
+  <small>SKOR TERBAIK</small>
+  <strong id="bestScore">0</strong>
+ </div>
+ <div class="stat">
+  <small>STREAK TERBAIK</small>
+  <strong id="bestStreak">0 🔥</strong>
+ </div>
+</section>
+
+<div class="menu">
+ <button class="active" id="normalMode" onclick="chooseMode('normal',this)">📖 Tebak Ayat</button>
+ <button id="audioMode" onclick="chooseMode('audio',this)">🎧 Tebak Audio</button>
+</div>
+
+<main class="game">
+ <div class="game-content">
+
+  <div class="start-screen" id="startScreen">
+   <div class="start-icon">☪</div>
+   <h2>Siap Menguji Hafalanmu?</h2>
+   <p>
+    Jawab pertanyaan dengan memilih nama surah yang benar.
+    Setiap jawaban benar akan menambah poinmu.
+   </p>
+
+   <div class="difficulty">
+    <button class="selected" onclick="setDifficulty('easy',this)">Mudah</button>
+    <button onclick="setDifficulty('medium',this)">Sedang</button>
+    <button onclick="setDifficulty('hard',this)">Sulit</button>
+   </div>
+
+   <button class="primary" onclick="startGame()">MULAI PERMAINAN →</button>
+  </div>
+
+  <div id="quizScreen" class="hidden">
+
+   <div class="game-top">
+    <span class="level" id="levelText">LEVEL MUDAH</span>
+    <span class="question-count" id="questionCount">Soal 1/10</span>
+   </div>
+
+   <div class="progress">
+    <div class="progress-fill" id="progressFill"></div>
+   </div>
+
+   <div class="question-label" id="questionLabel">TEBAK NAMA SURAH</div>
+
+   <div class="question" id="questionText">
+    Ayat ini berasal dari surah apa?
+   </div>
+
+   <div class="verse" id="verseText">...</div>
+
+   <div class="verse-info" id="verseInfo"></div>
+
+   <div class="audio-area">
+    <button class="audio-button" id="playAudio" onclick="playVerse()">
+     ▶ DENGARKAN MUROTTAL
+    </button>
+   </div>
+
+   <div class="answers" id="answers"></div>
+
+   <div class="feedback" id="feedback"></div>
+
+   <div class="next-area">
+    <button class="primary hidden" id="nextButton" onclick="nextQuestion()">
+     SOAL BERIKUTNYA →
+    </button>
+   </div>
+
+  </div>
+
+  <div id="resultScreen" class="result-screen hidden">
+   <div style="font-size:48px">🏆</div>
+   <h2>Permainan Selesai!</h2>
+   <p>Alhamdulillah, kamu telah menyelesaikan tantangan ini.</p>
+   <div class="result-score" id="finalScore">0</div>
+   <p id="resultMessage"></p>
+   <button class="primary" onclick="startGame()">MAIN LAGI ↻</button>
+  </div>
+
+ </div>
+</main>
+
+<footer>
+ <span>بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</span><br>
+ JUZ AMMA QUEST • BELAJAR • MENGHAFAL • MENGULANG<br>
+ Semoga Allah memudahkan kita dalam menghafal Al-Qur'an.
+</footer>
+
+</div>
+
+<script>
+
+// =====================================
+// CONFIGURATION
+// =====================================
+
+const API = "https://api.alquran.cloud/v1";
+
+const TOTAL_QUESTIONS = 10;
+
+let allAyahs = [];
+let surahs = [];
+
+let mode = "normal";
+let difficulty = "easy";
+
+let questions = [];
+let questionIndex = 0;
+let score = 0;
+let streak = 0;
+let answered = false;
+
+let currentQuestion = null;
+let audio = new Audio();
+
+let bestScore = Number(localStorage.getItem("ja_best") || 0);
+let bestStreak = Number(localStorage.getItem("ja_streak") || 0);
+
+document.getElementById("bestScore").textContent = bestScore;
+document.getElementById("bestStreak").textContent = bestStreak + " 🔥";
+
+// =====================================
+// AUDIO EFFECTS
+// =====================================
+
+let audioContext;
+
+function sound(type) {
+ try {
+  const AudioCtx = window.AudioContext || window.webkitAudioContext;
+  if (!AudioCtx) return;
+
+  if (!audioContext) audioContext = new AudioCtx();
+
+  if (audioContext.state === "suspended") audioContext.resume();
+
+  const notes = type === "correct"
+   ? [523.25,659.25,783.99]
+   : [280,210];
+
+  notes.forEach((frequency,index) => {
+   const oscillator = audioContext.createOscillator();
+   const gain = audioContext.createGain();
+
+   oscillator.type = "sine";
+   oscillator.frequency.value = frequency;
+
+   const start = audioContext.currentTime + index * 0.13;
+
+   gain.gain.setValueAtTime(0.0001,start);
+   gain.gain.exponentialRampToValueAtTime(0.16,start + 0.03);
+   gain.gain.exponentialRampToValueAtTime(0.0001,start + 0.35);
+
+   oscillator.connect(gain);
+   gain.connect(audioContext.destination);
+
+   oscillator.start(start);
+   oscillator.stop(start + 0.4);
+  });
+ } catch(e) {
+  console.log("Sound unavailable");
+ }
+}
+
+// =====================================
+// LOAD QURAN DATA
+// =====================================
+
+async function loadData() {
+ const start = document.getElementById("startScreen");
+
+ start.innerHTML = `
+  <div class="start-icon">☪</div>
+  <h2>Memuat Juz 30...</h2>
+  <p>Menyiapkan ayat dan pilihan surah. Mohon tunggu.</p>
+ `;
+
+ try {
+  const [arabic,translation] = await Promise.all([
+   getData(`${API}/juz/30/quran-uthmani`),
+   getData(`${API}/juz/30/id.indonesian`)
+  ]);
+
+  const transMap = new Map(
+   translation.ayahs.map(a=>[a.number,a.text])
+  );
+
+  allAyahs = arabic.ayahs.map(a=>({
+   number:a.number,
+   numberInSurah:a.numberInSurah,
+   surah:a.surah,
+   text:a.text,
+   translation:transMap.get(a.number) || "",
+   audioUrl:`https://cdn.islamic.network/quran/audio/128/ar.alafasy/${a.number}.mp3`
+  }));
+
+  surahs = [...new Map(
+   allAyahs.map(a=>[a.surah.number,a.surah])
+  ).values()];
+
+  start.innerHTML = `
+   <div class="start-icon">☪</div>
+   <h2>Siap Menguji Hafalanmu?</h2>
+   <p>
+    Jawab pertanyaan dengan memilih nama surah yang benar.
+    Setiap jawaban benar akan menambah poinmu.
+   </p>
+   <div class="difficulty">
+    <button class="selected" onclick="setDifficulty('easy',this)">Mudah</button>
+    <button onclick="setDifficulty('medium',this)">Sedang</button>
+    <button onclick="setDifficulty('hard',this)">Sulit</button>
+   </div>
+   <button class="primary" onclick="startGame()">MULAI PERMAINAN →</button>
+  `;
+
+ } catch(error) {
+  start.innerHTML = `
+   <div class="start-icon">⚠</div>
+   <h2>Gagal Memuat Data</h2>
+   <p>Periksa koneksi internet lalu coba kembali.</p>
+   <button class="primary" onclick="loadData()">COBA LAGI</button>
+  `;
+ }
+}
+
+async function getData(url) {
+ const response = await fetch(url);
+ if (!response.ok) throw new Error("Network error");
+ const json = await response.json();
+ if (json.code !== 200) throw new Error("API error");
+ return json.data;
+}
+
+// =====================================
+// GAME SETTINGS
+// =====================================
+
+function setDifficulty(value,button) {
+ difficulty = value;
+
+ document.querySelectorAll(".difficulty button").forEach(b=>{
+  b.classList.remove("selected");
+ });
+
+ button.classList.add("selected");
+}
+
+function chooseMode(value,button) {
+ mode = value;
+
+ document.querySelectorAll(".menu button").forEach(b=>{
+  b.classList.remove("active");
+ });
+
+ button.classList.add("active");
+
+ document.getElementById("questionLabel").textContent =
+  mode === "normal" ? "TEBAK NAMA SURAH" : "TEBAK BERDASARKAN AUDIO";
+
+ document.getElementById("questionText").textContent =
+  mode === "normal"
+   ? "Ayat ini berasal dari surah apa?"
+   : "Dengarkan murottal dan tebak nama surahnya.";
+
+ if (!document.getElementById("quizScreen").classList.contains("hidden")) {
+  startGame();
+ }
+}
+
+// =====================================
+// CREATE QUESTIONS
+// =====================================
+
+function startGame() {
+ if (!allAyahs.length) return;
+
+ score = 0;
+ streak = 0;
+ questionIndex = 0;
+
+ let pool = [...allAyahs];
+
+ if (difficulty === "easy") {
+  pool = pool.filter(a=>a.numberInSurah <= 7);
+ }
+
+ if (difficulty === "medium") {
+  pool = pool.filter(a=>a.numberInSurah <= 15);
+ }
+
+ pool.sort(()=>Math.random()-0.5);
+
+ questions = pool.slice(0,TOTAL_QUESTIONS);
+
+ if (questions.length < TOTAL_QUESTIONS) {
+  questions = [...allAyahs]
+   .sort(()=>Math.random()-0.5)
+   .slice(0,TOTAL_QUESTIONS);
+ }
+
+ document.getElementById("startScreen").classList.add("hidden");
+ document.getElementById("resultScreen").classList.add("hidden");
+ document.getElementById("quizScreen").classList.remove("hidden");
+
+ showQuestion();
+}
+
+// =====================================
+// SHOW QUESTION
+// =====================================
+
+function showQuestion() {
+ answered = false;
+ currentQuestion = questions[questionIndex];
+
+ const a = currentQuestion;
+
+ document.getElementById("questionCount").textContent =
+  `Soal ${questionIndex+1}/${questions.length}`;
+
+ document.getElementById("progressFill").style.width =
+  (questionIndex/questions.length*100)+"%";
+
+ document.getElementById("levelText").textContent =
+  "LEVEL " + difficulty.toUpperCase();
+
+ document.getElementById("questionLabel").textContent =
+  mode === "normal" ? "TEBAK NAMA SURAH" : "TEBAK BERDASARKAN AUDIO";
+
+ document.getElementById("verseText").textContent =
+  mode === "normal" ? a.text : "🎧";
+
+ document.getElementById("verseInfo").textContent =
+  mode === "normal"
+   ? `Ayat ke-${a.numberInSurah} • Juz 30`
+   : "Audio murottal ayat Al-Qur'an";
+
+ document.getElementById("questionText").textContent =
+  mode === "normal"
+   ? "Ayat ini berasal dari surah apa?"
+   : "Dengarkan ayat berikut. Dari surah apakah bacaan ini?";
+
+ document.getElementById("feedback").textContent = "";
+ document.getElementById("feedback").className = "feedback";
+
+ document.getElementById("nextButton").classList.add("hidden");
+
+ audio.pause();
+ audio.currentTime = 0;
+
+ const correct = a.surah;
+
+ let options = [correct];
+
+ let others = surahs
+  .filter(s=>s.number!==correct.number)
+  .sort(()=>Math.random()-0.5);
+
+ options.push(...others.slice(0,3));
+ options.sort(()=>Math.random()-0.5);
+
+ const answerContainer = document.getElementById("answers");
+ answerContainer.innerHTML = "";
+
+ options.forEach(s=>{
+  const btn = document.createElement("button");
+  btn.className = "answer";
+  btn.textContent = s.englishName;
+
+  btn.onclick = ()=>checkAnswer(s.number,btn);
+
+  answerContainer.appendChild(btn);
+ });
+
+ document.getElementById("playAudio").textContent =
+  "▶ DENGARKAN MUROTTAL";
+
+ if (mode === "audio") {
+  document.getElementById("verseText").textContent = "🎧";
+  setTimeout(()=>playVerse(),300);
+ }
+}
+
+// =====================================
+// PLAY QURAN AUDIO
+// =====================================
+
+function playVerse() {
+ if (!currentQuestion) return;
+
+ audio.pause();
+ audio.src = currentQuestion.audioUrl;
+ audio.currentTime = 0;
+
+ audio.play().then(()=>{
+  document.getElementById("playAudio").textContent =
+   "♫ AUDIO DIPUTAR";
+ }).catch(()=>{
+  document.getElementById("feedback").textContent =
+   "Audio tidak dapat diputar. Periksa koneksi internet.";
+ });
+}
+
+audio.addEventListener("ended",()=>{
+ document.getElementById("playAudio").textContent =
+  "▶ PUTAR ULANG";
+});
+
+// =====================================
+// CHECK ANSWER
+// =====================================
+
+function checkAnswer(number,button) {
+ if (answered) return;
+
+ answered = true;
+
+ const correctNumber = currentQuestion.surah.number;
+ const correct = number === correctNumber;
+
+ const buttons = document.querySelectorAll(".answer");
+
+ buttons.forEach(btn=>{
+  btn.disabled = true;
+
+  const s = surahs.find(x=>x.englishName===btn.textContent);
+
+  if (s && s.number===correctNumber) {
+   btn.classList.add("correct");
+  }
+ });
+
+ const feedback = document.getElementById("feedback");
+
+ if (correct) {
+  score += difficulty === "hard" ? 20 :
+           difficulty === "medium" ? 15 : 10;
+
+  streak++;
+
+  sound("correct");
+
+  feedback.textContent =
+   "✓ BENAR! MASYAALLAH, JAWABANMU TEPAT! +" +
+   (difficulty === "hard" ? 20 :
+    difficulty === "medium" ? 15 : 10) + " POIN";
+
+  feedback.classList.add("good");
+
+ } else {
+  streak = 0;
+  button.classList.add("wrong");
+
+  sound("wrong");
+
+  feedback.textContent =
+   "✕ BELUM TEPAT. Jawaban: " +
+   currentQuestion.surah.englishName;
+
+  feedback.classList.add("bad");
+ }
+
+ document.getElementById("lastScore").textContent = score;
+
+ document.getElementById("nextButton").classList.remove("hidden");
+
+ const streakBest = Math.max(
+  bestStreak,
+  streak
+ );
+
+ bestStreak = streakBest;
+ localStorage.setItem("ja_streak",bestStreak);
+
+ document.getElementById("bestStreak").textContent =
+  bestStreak + " 🔥";
+}
+
+// =====================================
+// NEXT QUESTION
+// =====================================
+
+function nextQuestion() {
+ audio.pause();
+
+ questionIndex++;
+
+ if (questionIndex >= questions.length) {
+  finishGam
